@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11162f">
+  <meta name="description" content="Một món quà sinh nhật tương tác được làm bằng HTML, CSS và JavaScript.">
+  <title>Mầm tim ngày sinh nhật</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff6f9f' d='M32 56C22 47 6 36 6 20 6 10 14 4 23 4c5 0 8 3 9 7 1-4 4-7 9-7 9 0 17 6 17 16 0 16-16 27-26 36Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript>
+    <div class="noscript-message">
+      Trang quà tặng cần JavaScript để mở từng phần. Hãy bật JavaScript rồi tải lại trang.
+    </div>
+  </noscript>
+
+  <main class="experience" id="experience" aria-label="Món quà sinh nhật tương tác">
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient__orb ambient__orb--rose"></span>
+      <span class="ambient__orb ambient__orb--violet"></span>
+      <span class="ambient__grain"></span>
+    </div>
+
+    <header class="topbar" aria-label="Điều khiển trải nghiệm">
+      <div class="progress" role="progressbar" aria-label="Tiến trình món quà" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-valuetext="Bước 1 trên 7: Mở đầu">
+        <span class="progress__label">Mầm tim</span>
+        <span class="progress__track" aria-hidden="true">
+          <span class="progress__fill" id="progressFill"></span>
+        </span>
+        <span class="progress__count" id="progressCount">01 / 07</span>
+      </div>
+
+      <div class="topbar__actions">
+        <button class="icon-button" id="audioToggle" type="button" aria-label="Bật nhạc" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="audio-wave" d="M4 14h3l4 4V6L7 10H4z"></path>
+            <path class="audio-wave audio-wave--active" d="M15 9.5a4 4 0 0 1 0 5M17.7 7a7.5 7.5 0 0 1 0 10"></path>
+          </svg>
+        </button>
+        <button class="icon-button lyrics-launch" id="lyricsToggle" type="button" aria-label="Mở lời bài hát" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 6h14M5 10h10M5 14h14M5 18h8"></path>
+          </svg>
+        </button>
+        <button class="text-button" id="skipButton" type="button" hidden>Bỏ qua</button>
+      </div>
+    </header>
+
+    <div class="stage" id="stage">
+      <section class="scene scene--opening is-active" id="sceneOpening" data-scene="opening" aria-labelledby="openingTitle">
+        <div class="eyelid eyelid--top" aria-hidden="true"></div>
+        <div class="eyelid eyelid--bottom" aria-hidden="true"></div>
+
+        <div class="scene__content opening-card">
+          <p class="eyebrow" id="openingEyebrow">Gửi riêng cho một người</p>
+          <div class="seed-lockup" aria-hidden="true">
+            <span class="seed-lockup__orbit"></span>
+            <span class="seed-lockup__halo"></span>
+            <svg class="seed-lockup__heart" viewBox="0 0 120 110">
+              <path d="M60 101C43 86 15 67 15 38C15 19 29 8 44 8C53 8 59 13 60 18C61 13 67 8 76 8C91 8 105 19 105 38C105 67 77 86 60 101Z"></path>
+            </svg>
+          </div>
+          <p class="kicker">Một nhịp tim đang chờ được đánh thức</p>
+          <h1 id="openingTitle" tabindex="-1">Chào buổi sáng, <span data-recipient>Tên người nhận</span>.</h1>
+          <p class="scene__copy" id="openingCopy">Hôm nay có một món quà nhỏ dành cho em.</p>
+          <button class="primary-button" id="startButton" type="button">
+            <span>Mở mắt</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+          <p class="interaction-note">Chạm để bắt đầu món quà.</p>
+        </div>
+      </section>
+
+      <section class="scene scene--heart" id="sceneHeart" data-scene="heart" aria-labelledby="heartTitle" aria-hidden="true">
+        <div class="scene__content heart-stage">
+          <p class="eyebrow">Nhịp đầu tiên</p>
+          <h2 class="scene__title" id="heartTitle" tabindex="-1">Có một điều muốn gặp em.</h2>
+
+          <button class="heart-button" id="heartButton" type="button" aria-describedby="heartHint">
+            <span class="heart-button__glow" aria-hidden="true"></span>
+            <svg class="glowing-heart" viewBox="0 0 240 220" aria-hidden="true">
+              <defs>
+                <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="7" result="blur"></feGaussianBlur>
+                  <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+                </filter>
+                <linearGradient id="heartCore" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff7fb"></stop>
+                  <stop offset="0.45" stop-color="#ff8eb3"></stop>
+                  <stop offset="1" stop-color="#ff4f88"></stop>
+                </linearGradient>
+              </defs>
+              <path class="glowing-heart__core" pathLength="100" d="M120 196C87 167 31 129 31 74C31 39 57 18 87 18C104 18 117 29 120 42C123 29 136 18 153 18C183 18 209 39 209 74C209 129 153 167 120 196Z"></path>
+              <path class="glowing-heart__runner glowing-heart__runner--rose" pathLength="100" d="M120 196C87 167 31 129 31 74C31 39 57 18 87 18C104 18 117 29 120 42C123 29 136 18 153 18C183 18 209 39 209 74C209 129 153 167 120 196Z"></path>
+              <path class="glowing-heart__runner glowing-heart__runner--blue" pathLength="100" d="M120 196C87 167 31 129 31 74C31 39 57 18 87 18C104 18 117 29 120 42C123 29 136 18 153 18C183 18 209 39 209 74C209 129 153 167 120 196Z"></path>
+            </svg>
+            <span class="heart-button__label">Chạm vào nhịp tim</span>
+          </button>
+          <p class="scene__copy" id="heartHint">Chạm một lần để gieo điều ước xuống đất.</p>
+        </div>
+      </section>
+
+      <section class="scene scene--tree" id="sceneTree" data-scene="tree" aria-labelledby="treeTitle" aria-hidden="true">
+        <div class="scene__content tree-layout">
+          <div class="tree-copy">
+            <p class="eyebrow">Một điều nhỏ bắt đầu lớn lên</p>
+            <h2 class="scene__title" id="treeTitle" tabindex="-1">Từng kỷ niệm đã thành một nhánh cây.</h2>
+            <p class="scene__copy" id="treeCopy">Anh đã giữ lại những ngày rất bình thường, vì trong đó có em.</p>
+          </div>
+
+          <div class="tree-stage" aria-hidden="true">
+            <span class="falling-seed"></span>
+            <span class="ground-glow"></span>
+            <svg class="memory-tree" id="memoryTree" viewBox="0 0 440 600">
+              <defs>
+                <linearGradient id="trunkGradient" x1="0" y1="1" x2="0.7" y2="0">
+                  <stop offset="0" stop-color="#7b3f68"></stop>
+                  <stop offset="1" stop-color="#f2a4bc"></stop>
+                </linearGradient>
+                <radialGradient id="leafGradient" cx="35%" cy="25%" r="80%">
+                  <stop offset="0" stop-color="#fff0f6"></stop>
+                  <stop offset="0.35" stop-color="#ff91b7"></stop>
+                  <stop offset="1" stop-color="#c94f86"></stop>
+                </radialGradient>
+                <filter id="treeGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="5" result="treeBlur"></feGaussianBlur>
+                  <feMerge><feMergeNode in="treeBlur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+                </filter>
+              </defs>
+
+              <g class="tree-paths" fill="none" stroke="url(#trunkGradient)" stroke-linecap="round" stroke-linejoin="round">
+                <path class="branch branch--trunk" pathLength="1" d="M223 574C226 494 210 422 224 346C234 291 238 232 220 168"></path>
+                <path class="branch branch--1" pathLength="1" d="M222 426C181 394 145 353 119 300C103 267 84 246 58 229"></path>
+                <path class="branch branch--2" pathLength="1" d="M220 394C262 365 296 326 318 277C334 242 357 220 388 207"></path>
+                <path class="branch branch--3" pathLength="1" d="M224 334C187 307 164 272 151 229C143 202 127 180 104 165"></path>
+                <path class="branch branch--4" pathLength="1" d="M225 305C264 277 282 246 293 206C301 175 321 149 349 135"></path>
+                <path class="branch branch--5" pathLength="1" d="M220 232C198 204 188 174 189 140C190 109 178 86 157 67"></path>
+                <path class="branch branch--6" pathLength="1" d="M221 211C242 181 250 149 246 119C243 90 255 64 278 45"></path>
+                <path class="branch branch--twig" pathLength="1" d="M151 229C116 211 85 187 61 156M293 206C330 187 361 159 379 127M189 140C161 124 139 104 126 80M246 119C276 105 302 83 317 60"></path>
+              </g>
+
+              <g class="tree-leaves" fill="url(#leafGradient)" filter="url(#treeGlow)"></g>
+              <g class="tree-sparks"></g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene--memories" id="sceneMemories" data-scene="memories" aria-labelledby="memoriesTitle" aria-hidden="true">
+        <div class="scene__content memories-layout">
+          <div class="memories-heading">
+            <p class="eyebrow">Ba điều anh muốn giữ lại</p>
+            <h2 class="scene__title" id="memoriesTitle" tabindex="-1">Những ngày có em đều đáng nhớ.</h2>
+          </div>
+
+          <div class="memory-stack" id="memoryStack" aria-label="Ba kỷ niệm mẫu"></div>
+
+          <div class="scene__footer">
+            <p class="scene__copy" id="memoryLead">Và vẫn còn một lời chưa nói hết.</p>
+            <button class="primary-button" id="openNoteButton" type="button">
+              <span>Mở lời nhắn</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene--note" id="sceneNote" data-scene="note" aria-labelledby="noteTitle" aria-hidden="true">
+        <div class="scene__content note-layout">
+          <div class="hanging-thread" aria-hidden="true"></div>
+          <article class="note-card">
+            <span class="note-card__pin" aria-hidden="true"></span>
+            <p class="eyebrow">Một lời dành riêng cho em</p>
+            <h2 class="scene__title" id="noteTitle" tabindex="-1">Trước khi em ước...</h2>
+            <div class="typed-message" id="typedMessage" aria-live="polite"></div>
+            <p class="note-signature" id="noteSignature"></p>
+          </article>
+          <button class="primary-button" id="makeWishButton" type="button" disabled>
+            <span>Đi tới điều ước</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="scene scene--cake" id="sceneCake" data-scene="cake" aria-labelledby="cakeTitle" aria-hidden="true">
+        <div class="scene__content cake-layout">
+          <div class="cake-heading">
+            <p class="eyebrow">Điều ước của tuổi mới</p>
+            <h2 class="scene__title" id="cakeTitle" tabindex="-1">Nhắm mắt lại một chút nhé.</h2>
+            <p class="scene__copy">Giữ nút một giây để thổi nến.</p>
+          </div>
+
+          <div class="cake-stage" aria-hidden="true">
+            <span class="cake-aura"></span>
+            <div class="candle-smoke"><span></span><span></span><span></span></div>
+            <div class="birthday-cake">
+              <span class="candle"><span class="flame"></span></span>
+              <span class="icing icing--top"></span>
+              <span class="cake-layer cake-layer--top"></span>
+              <span class="icing icing--middle"></span>
+              <span class="cake-layer cake-layer--bottom"></span>
+              <span class="cake-plate"></span>
+            </div>
+          </div>
+
+          <button class="wish-button" id="blowButton" type="button">
+            <span class="wish-button__progress" aria-hidden="true"></span>
+            <span class="wish-button__icon" aria-hidden="true">✦</span>
+            <span class="wish-button__text">Giữ để thổi nến</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="scene scene--finale" id="sceneFinale" data-scene="finale" aria-labelledby="finaleTitle" aria-hidden="true">
+        <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+        <div class="scene__content finale-layout">
+          <div class="finale-emblem" aria-hidden="true">
+            <svg viewBox="0 0 320 300">
+              <defs>
+                <radialGradient id="finaleHeartFill" cx="50%" cy="38%" r="70%">
+                  <stop offset="0" stop-color="#ffb4ca" stop-opacity=".22"></stop>
+                  <stop offset=".72" stop-color="#ff6f9f" stop-opacity=".08"></stop>
+                  <stop offset="1" stop-color="#7767bf" stop-opacity="0"></stop>
+                </radialGradient>
+                <linearGradient id="finaleTrunkGradient" x1="0" y1="1" x2=".65" y2="0">
+                  <stop offset="0" stop-color="#93436d"></stop>
+                  <stop offset=".52" stop-color="#efa2bd"></stop>
+                  <stop offset="1" stop-color="#ffd4e1"></stop>
+                </linearGradient>
+                <radialGradient id="finaleLeafGradient" cx="35%" cy="25%" r="80%">
+                  <stop offset="0" stop-color="#fff5c9"></stop>
+                  <stop offset=".42" stop-color="#ffd166"></stop>
+                  <stop offset="1" stop-color="#ff7fa9"></stop>
+                </radialGradient>
+                <filter id="finaleGlow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="5" result="glowBlur"></feGaussianBlur>
+                  <feMerge><feMergeNode in="glowBlur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+                </filter>
+              </defs>
+              <ellipse class="finale-emblem__ground" cx="160" cy="271" rx="76" ry="12"></ellipse>
+              <path class="finale-emblem__heart" pathLength="1" d="M160 256C131 232 61 184 61 111C61 67 92 40 127 40C145 40 157 50 160 64C163 50 175 40 193 40C228 40 259 67 259 111C259 184 189 232 160 256Z"></path>
+              <g class="finale-emblem__branches" fill="none" stroke="url(#finaleTrunkGradient)" stroke-linecap="round" stroke-linejoin="round">
+                <path class="finale-branch finale-branch--trunk" pathLength="1" d="M160 256C161 222 157 193 161 162C165 130 166 101 159 75"></path>
+                <path class="finale-branch finale-branch--left-low" pathLength="1" d="M160 199C139 183 124 164 115 140C108 121 96 107 80 98"></path>
+                <path class="finale-branch finale-branch--right-low" pathLength="1" d="M160 183C184 167 198 148 206 126C212 108 223 94 239 87"></path>
+                <path class="finale-branch finale-branch--left-high" pathLength="1" d="M161 153C143 141 134 126 131 107C128 91 118 78 105 70"></path>
+                <path class="finale-branch finale-branch--right-high" pathLength="1" d="M161 137C177 123 183 108 183 92C184 76 193 63 207 55"></path>
+                <path class="finale-branch finale-branch--crown" pathLength="1" d="M159 101C146 91 141 78 142 64M160 94C169 84 173 72 171 58"></path>
+              </g>
+              <g class="finale-emblem__leaves" fill="url(#finaleLeafGradient)" filter="url(#finaleGlow)">
+                <path style="--leaf-delay:.9s;--leaf-rotate:-14deg" d="M79 102c-18-13-35 10-12 30 24-20 7-43-12-30 8 4 15 4 24 0Z"></path>
+                <path style="--leaf-delay:1s;--leaf-rotate:11deg" d="M109 73c-17-13-34 9-11 29 23-20 6-42-12-29 8 4 15 4 23 0Z"></path>
+                <path style="--leaf-delay:1.08s;--leaf-rotate:-6deg" d="M140 61c-16-12-32 9-10 28 21-19 5-40-11-28 7 4 14 4 21 0Z"></path>
+                <path style="--leaf-delay:1.16s;--leaf-rotate:8deg" d="M174 56c-16-12-32 9-10 28 21-19 5-40-11-28 7 4 14 4 21 0Z"></path>
+                <path style="--leaf-delay:1.24s;--leaf-rotate:15deg" d="M211 58c-18-13-35 10-12 30 24-20 7-43-12-30 8 4 15 4 24 0Z"></path>
+                <path style="--leaf-delay:1.32s;--leaf-rotate:-9deg" d="M239 91c-18-13-35 10-12 30 24-20 7-43-12-30 8 4 15 4 24 0Z"></path>
+                <path style="--leaf-delay:1.4s;--leaf-rotate:-15deg" d="M108 132c-16-12-32 9-10 28 21-19 5-40-11-28 7 4 14 4 21 0Z"></path>
+                <path style="--leaf-delay:1.48s;--leaf-rotate:12deg" d="M208 119c-16-12-32 9-10 28 21-19 5-40-11-28 7 4 14 4 21 0Z"></path>
+                <path style="--leaf-delay:1.56s;--leaf-rotate:-3deg" d="M143 105c-14-11-28 8-9 24 19-16 5-35-10-24 7 3 13 3 19 0Z"></path>
+                <path style="--leaf-delay:1.64s;--leaf-rotate:5deg" d="M181 92c-14-11-28 8-9 24 19-16 5-35-10-24 7 3 13 3 19 0Z"></path>
+              </g>
+            </svg>
+          </div>
+
+          <p class="eyebrow">Mầm tim đã nở hoa</p>
+          <p class="age-badge" id="ageBadge"><span data-age>15</span> tuổi rực rỡ</p>
+          <h2 class="finale-title" id="finaleTitle" tabindex="-1">Chúc mừng sinh nhật,<br><span data-recipient>Tên người nhận</span>.</h2>
+          <p class="finale-wish" id="finaleWish"></p>
+          <p class="finale-signature" id="finaleSignature"></p>
+
+          <div class="finale-actions" aria-label="Các phần của món quà">
+            <button class="primary-button" id="albumButton" type="button">
+              <span>Xem album</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM8 10h.01M4 15l4-4 3 3 2-2 7 6"></path></svg>
+            </button>
+            <button class="secondary-button" id="letterButton" type="button">Đọc thư</button>
+            <button class="secondary-button" id="finaleLyricsButton" type="button">Lời bài hát</button>
+            <button class="secondary-button" id="replayButton" type="button">Phát lại</button>
+          </div>
+          <button class="garden-link" id="gardenButton" type="button">
+            <span>Đi tiếp tới khu vườn kỷ niệm</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+
+        <section class="butterfly-garden" id="butterflyGarden" aria-labelledby="gardenTitle">
+          <div class="butterfly-field" id="butterflyField" aria-hidden="true"></div>
+          <span class="garden-glow garden-glow--one" aria-hidden="true"></span>
+          <span class="garden-glow garden-glow--two" aria-hidden="true"></span>
+
+          <div class="garden-heading">
+            <p class="eyebrow">Một góc nhỏ vẫn còn bay</p>
+            <h3 id="gardenTitle" tabindex="-1">Khu vườn của những khoảnh khắc.</h3>
+            <p>Mỗi khối giữ một vài khoảnh khắc. Chạm vào khối ảnh để dừng lại và nhìn lâu hơn một chút.</p>
+          </div>
+
+          <div class="cube-gallery" id="cubeGallery" aria-label="Các khối ảnh kỷ niệm 3D"></div>
+
+          <p class="garden-ending" id="gardenEnding">Chúc Dung tuổi 15 luôn rực rỡ. Hết món quà rồi, nhưng mong những ngày đẹp của anh và em thì chưa.</p>
+          <button class="secondary-button garden-replay" id="gardenReplayButton" type="button">Xem lại từ đầu</button>
+        </section>
+      </section>
+    </div>
+
+    <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
+  </main>
+
+  <dialog class="gift-dialog album-dialog" id="albumDialog" aria-labelledby="albumTitle">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <p class="eyebrow">Album nhỏ</p>
+          <h2 id="albumTitle">Những ngày anh muốn nhớ</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng album">×</button>
+      </header>
+      <div class="album-viewer">
+        <button class="album-nav album-nav--previous" id="albumPrevious" type="button" aria-label="Ảnh trước">‹</button>
+        <figure class="album-slide" id="albumSlide" role="group" aria-roledescription="slide">
+          <img id="albumImage" src="" alt="">
+          <figcaption>
+            <span class="album-slide__number" id="albumNumber"></span>
+            <strong id="albumCaption"></strong>
+            <span id="albumDetail"></span>
+          </figcaption>
+        </figure>
+        <button class="album-nav album-nav--next" id="albumNext" type="button" aria-label="Ảnh tiếp theo">›</button>
+      </div>
+      <div class="album-dots" id="albumDots" aria-label="Chọn ảnh"></div>
+      <p class="sr-only" id="albumStatus" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog class="gift-dialog letter-dialog" id="letterDialog" aria-labelledby="letterTitle">
+    <div class="dialog-shell letter-paper">
+      <header class="dialog-header">
+        <div>
+          <p class="eyebrow">Bức thư đầy đủ</p>
+          <h2 id="letterTitle"></h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng bức thư">×</button>
+      </header>
+      <div class="letter-body" id="letterBody"></div>
+      <p class="letter-signature" id="letterSignature"></p>
+    </div>
+  </dialog>
+
+  <dialog class="lyrics-dialog" id="lyricsDialog" aria-labelledby="lyricsTitle">
+    <div class="lyrics-shell">
+      <header class="lyrics-header">
+        <div class="lyrics-header__track">
+          <span class="lyrics-header__eyebrow">Đang phát</span>
+          <strong id="lyricsTitle">Sinh Nhật Ma Ma</strong>
+          <span id="lyricsArtist">Góc Nhỏ Phòng Ngủ</span>
+        </div>
+        <button class="dialog-close lyrics-close" type="button" data-close-dialog aria-label="Đóng lời bài hát">×</button>
+      </header>
+
+      <div class="lyrics-player">
+        <div class="lyrics-visual">
+          <div class="lyrics-video-frame">
+            <video id="songMedia" preload="metadata" playsinline></video>
+            <span class="lyrics-video-shine" aria-hidden="true"></span>
+            <span class="lyrics-logo-mask" id="lyricsLogoMask" aria-hidden="true"><span>♥</span></span>
+          </div>
+          <div class="lyrics-track-meta">
+            <strong id="lyricsTrackTitle">Sinh Nhật Ma Ma</strong>
+            <span id="lyricsTrackArtist">Góc Nhỏ Phòng Ngủ</span>
+          </div>
+          <div class="lyrics-controls">
+            <button class="lyrics-play" id="lyricsPlayButton" type="button" aria-label="Phát bài hát">
+              <svg class="lyrics-play__play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"></path></svg>
+              <svg class="lyrics-play__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"></path></svg>
+            </button>
+            <div class="lyrics-progress-wrap">
+              <input id="songProgress" type="range" min="0" max="151" step="0.1" value="0" aria-label="Tiến trình bài hát">
+              <div class="lyrics-time"><span id="songElapsed">0:00</span><span id="songDuration">2:31</span></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="lyrics-pane" aria-label="Lời bài hát đồng bộ">
+          <div class="lyrics-scroll" id="lyricsScroll"></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <template id="memoryCardTemplate">
+    <button class="memory-card" type="button">
+      <span class="memory-card__tape" aria-hidden="true"></span>
+      <span class="memory-card__image-wrap"><img src="" alt=""></span>
+      <span class="memory-card__caption"></span>
+      <span class="memory-card__index"></span>
+    </button>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
