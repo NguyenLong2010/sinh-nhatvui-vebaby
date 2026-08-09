@@ -1,0 +1,15 @@
+{
+  "name": "birthday-heartseed",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Interactive birthday microsite built with HTML, CSS and vanilla JavaScript.",
+  "scripts": {
+    "check": "node --check config.js && node --check script.js",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "verify": "npm run check && npm test"
+  }
+}
